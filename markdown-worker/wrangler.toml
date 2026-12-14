@@ -1,0 +1,37 @@
+name = "isapps-markdown"
+main = "index.mjs"
+compatibility_date = "2026-04-24"
+workers_dev = false
+preview_urls = false
+# Exact routes keep assets, invite links and query strings off the Worker.
+routes = [
+  { pattern = "isapps.app/", zone_name = "isapps.app" },
+  { pattern = "isapps.app/index.html", zone_name = "isapps.app" },
+  { pattern = "isapps.app/echo", zone_name = "isapps.app" },
+  { pattern = "isapps.app/echo.html", zone_name = "isapps.app" },
+  { pattern = "isapps.app/pitkit", zone_name = "isapps.app" },
+  { pattern = "isapps.app/pitkit.html", zone_name = "isapps.app" },
+  { pattern = "isapps.app/boop", zone_name = "isapps.app" },
+  { pattern = "isapps.app/boop.html", zone_name = "isapps.app" },
+  { pattern = "isapps.app/bacchus", zone_name = "isapps.app" },
+  { pattern = "isapps.app/bacchus.html", zone_name = "isapps.app" },
+  { pattern = "isapps.app/privacy", zone_name = "isapps.app" },
+  { pattern = "isapps.app/privacy.html", zone_name = "isapps.app" },
+  { pattern = "isapps.app/terms", zone_name = "isapps.app" },
+  { pattern = "isapps.app/terms.html", zone_name = "isapps.app" },
+  { pattern = "isapps.app/echo-privacy", zone_name = "isapps.app" },
+  { pattern = "isapps.app/echo-privacy.html", zone_name = "isapps.app" },
+  { pattern = "isapps.app/echo-terms", zone_name = "isapps.app" },
+  { pattern = "isapps.app/echo-terms.html", zone_name = "isapps.app" },
+  { pattern = "isapps.app/pitkit-privacy", zone_name = "isapps.app" },
+  { pattern = "isapps.app/pitkit-privacy.html", zone_name = "isapps.app" },
+  { pattern = "isapps.app/pitkit-terms", zone_name = "isapps.app" },
+  { pattern = "isapps.app/pitkit-terms.html", zone_name = "isapps.app" },
+  { pattern = "isapps.app/boop-privacy", zone_name = "isapps.app" },
+  { pattern = "isapps.app/boop-privacy.html", zone_name = "isapps.app" },
+  { pattern = "isapps.app/boop-terms", zone_name = "isapps.app" },
+  { pattern = "isapps.app/boop-terms.html", zone_name = "isapps.app" },
+]
+
+[ai]
+binding = "AI"
