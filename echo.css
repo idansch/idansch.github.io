@@ -1,0 +1,188 @@
+.echo-page {
+    --primary-color: #9c6aff;
+    background: radial-gradient(ellipse at 72% 44%, #301459, transparent 46%),
+        linear-gradient(120deg, #100e21, #060812 75%);
+}
+
+.echo-page::before,
+.echo-page::after {
+    content: none;
+}
+
+.echo-page #header-placeholder {
+    min-height: 96px;
+    z-index: 3;
+}
+
+.echo-hero {
+    width: min(1080px, 88vw);
+    margin: auto;
+    padding: clamp(1.5rem, 4vh, 4rem) 0;
+    display: grid;
+    grid-template-columns: 1fr 46%;
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 7%;
+}
+
+.echo-hero h1 {
+    grid-row: 2;
+    font-size: clamp(6rem, 11vw, 9.5rem);
+    line-height: 1;
+    letter-spacing: -.075em;
+    margin: 0 0 .15em -.05em;
+    background: linear-gradient(110deg, white 15%, #d9c8ff 43%, #ad8fff 72%);
+    background-clip: text;
+    color: transparent;
+    width: fit-content;
+    padding-right: .08em;
+}
+
+.echo-info {
+    grid-row: 3;
+    font-size: clamp(1rem, 1.5vw, 1.22rem);
+    color: #c9c7dd;
+}
+
+.echo-info p { margin: 0; }
+
+.store {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 0 1.2rem;
+    padding: .85rem 1.6rem;
+    border-radius: 100px;
+    background: white;
+    color: #141125;
+    font-weight: 800;
+    font-size: 1.05rem;
+    text-decoration: none;
+    transition: box-shadow .2s, transform .2s;
+}
+
+.store::after { content: "↗" / ""; font-size: 1.2em; }
+.store:hover { transform: translateY(-2px); box-shadow: 0 6px 30px #b77bff66; }
+.echo-info .app-legal-links { gap: .8rem; }
+.echo-info .app-legal-links a { color: #c1b8da; text-underline-offset: .25em; }
+
+.turntable {
+    grid-area: 1 / 2 / -1;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 2rem;
+    min-width: 0;
+}
+
+.record {
+    position: relative;
+    width: min(96%, max(310px, 51vh));
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #0b0b16;
+    box-shadow: -15px -8px 80px #fc24ff33, 22px 20px 90px #008cff44,
+        -2px -1px 2px #ff78ed, 2px 1px 2px #61caff;
+}
+
+.record::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url(images/echo-vinyl.webp) center/cover;
+    border-radius: inherit;
+    animation: spin-record 9s linear infinite paused;
+}
+
+.record-label {
+    z-index: 1;
+    width: 68%;
+    overflow: hidden;
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px #050510, 0 0 0 6px #ffffff50;
+}
+
+.record-label img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: scale(1.045);
+}
+
+.playing .record::before { animation-play-state: running; }
+@keyframes spin-record { to { transform: rotate(360deg); } }
+
+.preview:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .55rem 1.1rem .55rem .6rem;
+    border: 1px solid #ffffff35;
+    background: #17162dcc;
+    color: white;
+    border-radius: 4rem;
+    width: min(322px, 100%);
+    cursor: pointer;
+    font: 600 .875rem monospace;
+}
+
+.preview:hover { border-color: #cda8ff; }
+.transport {
+    display: grid;
+    place-items: center;
+    background: #e4d6ff;
+    width: 40px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.transport::before {
+    content: "";
+    border: 7px solid transparent;
+    border-left: 11px solid #17102c;
+    margin-left: 10px;
+}
+
+.playing .transport::before {
+    border: solid #17102c;
+    border-width: 0 4px;
+    width: 4px;
+    height: 14px;
+    margin: 0;
+}
+
+.wave {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 30px;
+}
+
+.wave i { width: 1.5%; background: #aaa2cc; border-radius: 2px; }
+.wave i.elapsed { background: #62deff; }
+.echo-page .footer { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+
+@media (max-width: 740px) {
+    .echo-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 1.5rem 0 3rem;
+        gap: 1.5rem;
+    }
+    .echo-hero h1 { font-size: clamp(4rem, 18vw, 6rem); margin: 0; }
+    .turntable { width: min(74vw, 330px); gap: 1.25rem; }
+    .record { width: min(92%, 29svh); }
+    .echo-info { display: flex; flex-direction: column; align-items: center; max-width: 30rem; line-height: 1.5; }
+    .echo-info p:has(.store) { order: -1; }
+    .echo-info .app-legal-links { justify-content: center; margin-top: 1rem; }
+    .store { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .record::before { animation: none; }
+    .store:hover { transform: none; }
+}

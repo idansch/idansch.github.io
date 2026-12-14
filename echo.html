@@ -5,30 +5,60 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0a1221">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Echo - IS Apps</title>
-    <meta name="description" content="Echo rhythm game by IS Apps.">
+    <title>Echo – Rhythm Memory Puzzles for iPhone | IS Apps</title>
+    <meta name="description" content="Listen to a rhythm, match the record, and tap the beat back in Echo, a music puzzle game for iPhone with haptic feedback, solo levels and Versus invites.">
+    <link rel="canonical" href="https://isapps.app/echo">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://isapps.app/echo">
+    <meta property="og:title" content="Echo – Rhythm Memory Puzzles for iPhone">
+    <meta property="og:description" content="Match rhythms by sound and touch. Play solo or challenge a friend in Versus.">
+    <meta property="og:image" content="https://isapps.app/images/echo-logo.png">
+    <meta property="og:image:alt" content="Echo’s neon bird conducting a beat">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "Echo",
+        "alternateName": "Echo: Rhythm Memory Puzzles",
+        "applicationCategory": "GameApplication",
+        "genre": "Rhythm puzzle",
+        "operatingSystem": "iOS",
+        "publisher": {"@type": "Organization", "name": "IS Apps", "url": "https://isapps.app/"},
+        "url": "https://isapps.app/echo",
+        "image": "https://isapps.app/images/echo-logo.png",
+        "downloadUrl": "https://apps.apple.com/us/app/echobeats/id6477832538"
+    }
+    </script>
     <link rel="stylesheet" href="styles.css">
-    <style>
-        :root {
-            --primary-color: #6F00FF;
-            --secondary-color: #240046;
-        }
-    </style>
+    <link rel="stylesheet" href="echo.css">
+    <script defer src="echo.js"></script>
 </head>
-<body>
+<body class="echo-page">
     <div id="header-placeholder"></div>
 
-    <main class="app-detail container">
-        <h2>Echo</h2>
-        <img src="images/echo-logo.png" alt="Echo logo" class="app-logo">
-        <p>Challenge your rhythm in a tactile music puzzle experience where timing, sound, and instinct come together. Progress through handcrafted levels, sharpen your musical intuition, and enjoy responsive haptic gameplay designed to feel as good as it sounds.</p>
-        <!--
-        <audio controls autoplay loop src="audio/echo-theme.mp3"></audio>
-        -->
-        <p>
-            <a href="https://apps.apple.com/us/app/echobeats/id6477832538" target="_blank" class="cta-button">View on App Store</a>
-        </p>
-        <p class="app-legal-links"><a href="echo-privacy.html">Privacy Policy</a><span aria-hidden="true">·</span><a href="echo-terms.html">Terms of Service</a></p>
+    <main class="echo-hero">
+        <h1>Echo</h1>
+        <div class="turntable">
+            <div class="record">
+                <div class="record-label">
+                    <img src="images/echo-cover.webp" alt="Echo logo" width="800" height="800" fetchpriority="high">
+                </div>
+            </div>
+            <audio preload="none" src="audio/echo-preview.mp3"></audio>
+            <button class="preview" type="button" hidden aria-label="Play Echo music preview">
+                <span class="transport" aria-hidden="true"></span>
+                <span class="wave" aria-hidden="true"></span>
+                <span class="time">0:16</span>
+            </button>
+        </div>
+        <div class="echo-info">
+            <p>Challenge your rhythm in a tactile music puzzle experience where timing, sound, and instinct come together. Progress through handcrafted levels, sharpen your musical intuition, and enjoy responsive haptic gameplay designed to feel as good as it sounds.</p>
+            <p>
+                <a href="https://apps.apple.com/us/app/echobeats/id6477832538" target="_blank" rel="noopener" class="store">View on App Store</a>
+            </p>
+            <p class="app-legal-links"><a href="echo-privacy.html">Privacy Policy</a><span aria-hidden="true">·</span><a href="echo-terms.html">Terms of Service</a></p>
+        </div>
     </main>
 
     <footer class="footer">
