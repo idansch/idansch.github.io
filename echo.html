@@ -5,29 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0a1221">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Echo – Rhythm Memory Puzzles for iPhone | IS Apps</title>
-    <meta name="description" content="Listen to a rhythm, match the record, and tap the beat back in Echo, a music puzzle game for iPhone with haptic feedback, solo levels and Versus invites.">
+    <title>Echo: Musical Puzzles — Rhythm Game for iPhone</title>
+    <meta name="description" content="Match records, piece together beats and play the drums in Echo, a free rhythm game for iPhone with haptic feedback and offline solo puzzles.">
     <link rel="canonical" href="https://isapps.app/echo">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://isapps.app/echo">
-    <meta property="og:title" content="Echo – Rhythm Memory Puzzles for iPhone">
-    <meta property="og:description" content="Match rhythms by sound and touch. Play solo or challenge a friend in Versus.">
+    <meta property="og:title" content="Echo: Musical Puzzles — Rhythm Game for iPhone">
+    <meta property="og:description" content="Match records, piece together beats and play the drums in Echo, a free rhythm game for iPhone with haptic feedback and offline solo puzzles.">
     <meta property="og:image" content="https://isapps.app/images/echo-logo.png">
-    <meta property="og:image:alt" content="Echo’s neon bird conducting a beat">
+    <meta property="og:image:alt" content="Echo: Musical Puzzles app icon">
     <meta name="twitter:card" content="summary">
+    <script defer src="/acquisition.js"></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "MobileApplication",
-        "name": "Echo",
-        "alternateName": "Echo: Rhythm Memory Puzzles",
+        "name": "Echo: Musical Puzzles",
+        "alternateName": "Echo",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
         "applicationCategory": "GameApplication",
         "genre": "Rhythm puzzle",
         "operatingSystem": "iOS",
-        "publisher": {"@type": "Organization", "name": "IS Apps", "url": "https://isapps.app/"},
+        "publisher": {"@id": "https://isapps.app/#studio", "@type": "Organization", "name": "IS Apps", "url": "https://isapps.app/"},
         "url": "https://isapps.app/echo",
         "image": "https://isapps.app/images/echo-logo.png",
-        "downloadUrl": "https://apps.apple.com/us/app/echobeats/id6477832538"
+        "downloadUrl": "https://apps.apple.com/us/app/echo-musical-puzzles/id6477832538"
     }
     </script>
     <link rel="stylesheet" href="styles.css">
@@ -37,32 +39,100 @@
 <body class="echo-page">
     <div id="header-placeholder"></div>
 
-    <main class="echo-hero">
-        <h1>Echo</h1>
-        <div class="turntable">
-            <div class="record">
-                <div class="record-label">
-                    <img src="images/echo-cover.webp" alt="Echo logo" width="800" height="800" fetchpriority="high">
+    <main>
+        <section class="echo-hero" aria-labelledby="echo-title">
+            <h1 id="echo-title">Echo<span>:</span> <strong>Musical Puzzles</strong></h1>
+            <div class="turntable">
+                <div class="record">
+                    <div class="record-label">
+                        <img src="images/echo-cover.webp" alt="Echo logo" width="800" height="800" fetchpriority="high">
+                    </div>
+                </div>
+                <audio preload="none" src="audio/echo-preview.mp3"></audio>
+                <button class="preview" type="button" hidden aria-label="Play Echo music preview">
+                    <span class="transport" aria-hidden="true"></span>
+                    <span class="wave" aria-hidden="true"></span>
+                    <span class="time">0:16</span>
+                </button>
+            </div>
+            <div class="echo-info">
+                <p>Match the record, build a beat or tap it back on the drums. Feel every rhythm through your iPhone.</p>
+                <p><a href="https://apps.apple.com/us/app/echo-musical-puzzles/id6477832538" target="_blank" rel="noopener" class="store" data-placement="hero">Download on the App Store</a></p>
+                <p class="echo-facts">Free · Offline solo play · No account needed</p>
+            </div>
+        </section>
+
+        <section class="echo-modes" aria-labelledby="modes">
+            <h2 id="modes">Three ways to play</h2>
+            <div>
+                <article>
+                    <svg viewBox="0 0 80 64" aria-hidden="true"><circle cx="40" cy="32" r="28"/><circle cx="40" cy="32" r="10"/><path d="M19 32a21 21 0 0 1 21-21m0 42a21 21 0 0 0 21-21"/><circle cx="40" cy="32" r="2"/></svg>
+                    <h3>Match the record</h3>
+                    <p>Listen to a rhythm, then spin the records to find its twin. One extra beat can give the wrong one away.</p>
+                </article>
+                <article>
+                    <svg viewBox="0 0 80 64" aria-hidden="true"><path d="M6 27v10m7-18v26m7-35v44m7-30v16m12-20v24m7-32v40m7-26v12m12-19v26m7-18v10"/></svg>
+                    <h3>Build the beat</h3>
+                    <p>A beat has been broken into pieces. Play each part and put them in order until the groove comes back.</p>
+                </article>
+                <article>
+                    <svg viewBox="0 0 80 64" aria-hidden="true"><ellipse cx="40" cy="29" rx="28" ry="9"/><path d="M12 29v20a28 9 0 0 0 56 0V29M20 36l9 21 11-19 11 19 9-21M8 4l23 23M72 4 49 27"/></svg>
+                    <h3>Play it back</h3>
+                    <p>Take a turn behind the drums. Remember the rhythm and tap it back, right down to the pauses.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="echo-band" aria-labelledby="band">
+            <div class="band-copy">
+                <h2 id="band">Meet the band</h2>
+                <p>Spot the guitarist, the DJ and the pop star. In Echo, the bird at the center of each chapter tells you which genre takes the lead.</p>
+                <h3>Music you can feel</h3>
+                <p>On supported iPhones, haptic feedback puts a pulse in your hand. Feel where each beat lands as you listen for the next one.</p>
+            </div>
+            <div class="band-stage">
+                <div class="band-lineups" aria-live="polite" aria-atomic="true">
+                    <figure>
+                        <img src="images/band-rock.webp" loading="lazy" alt="">
+                        <img src="images/band-edm.webp" loading="lazy" alt="">
+                        <img src="images/band-pop.webp" loading="lazy" alt="">
+                        <figcaption><span>Rock</span><span>EDM</span><span>Pop</span></figcaption>
+                    </figure>
+                    <figure hidden>
+                        <img src="images/band-jazz.webp" loading="lazy" alt="">
+                        <img src="images/band-soul.webp" loading="lazy" alt="">
+                        <img src="images/band-blues.webp" loading="lazy" alt="">
+                        <figcaption><span>Jazz</span><span>Soul</span><span>Blues</span></figcaption>
+                    </figure>
+                    <figure hidden>
+                        <img src="images/band-classical.webp" loading="lazy" alt="">
+                        <img src="images/band-hiphop.webp" loading="lazy" alt="">
+                        <img src="images/band-reggae.webp" loading="lazy" alt="">
+                        <figcaption><span>Classical</span><span>Hip hop</span><span>Reggae</span></figcaption>
+                    </figure>
+                </div>
+                <div class="band-controls" hidden>
+                    <button type="button" aria-label="Previous trio">←</button>
+                    <span>1 / 3</span>
+                    <button type="button" aria-label="Next trio">→</button>
                 </div>
             </div>
-            <audio preload="none" src="audio/echo-preview.mp3"></audio>
-            <button class="preview" type="button" hidden aria-label="Play Echo music preview">
-                <span class="transport" aria-hidden="true"></span>
-                <span class="wave" aria-hidden="true"></span>
-                <span class="time">0:16</span>
-            </button>
-        </div>
-        <div class="echo-info">
-            <p>Challenge your rhythm in a tactile music puzzle experience where timing, sound, and instinct come together. Progress through handcrafted levels, sharpen your musical intuition, and enjoy responsive haptic gameplay designed to feel as good as it sounds.</p>
-            <p>
-                <a href="https://apps.apple.com/us/app/echobeats/id6477832538" target="_blank" rel="noopener" class="store">View on App Store</a>
-            </p>
+        </section>
+
+        <section class="echo-faq" aria-labelledby="questions">
+            <h2 id="questions">Before you play</h2>
+            <details><summary>Can I play Echo offline?</summary><p>Yes. Once you’ve downloaded the game, you can play solo puzzles without an internet connection.</p></details>
+            <details><summary>Is Echo free? Do I need an account?</summary><p>Echo is free to download and play on iPhone. You can start playing without creating an account.</p></details>
+            <details><summary>Do I need to read music?</summary><p>No. If you can tap along to a song, you’re ready. Echo uses sound, touch and rhythm memory instead of sheet music.</p></details>
+        </section>
+        <div class="echo-end">
+            <a href="https://apps.apple.com/us/app/echo-musical-puzzles/id6477832538" target="_blank" rel="noopener" class="store" data-placement="footer">Download on the App Store</a>
             <p class="app-legal-links"><a href="echo-privacy.html">Privacy Policy</a><span aria-hidden="true">·</span><a href="echo-terms.html">Terms of Service</a></p>
         </div>
     </main>
 
     <footer class="footer">
-        <p>© 2025 IS Apps. All Rights Reserved.</p>
+        <p>© 2026 IS Apps. All Rights Reserved.</p>
     </footer>
     <script src="scripts.js"></script>
     <script>

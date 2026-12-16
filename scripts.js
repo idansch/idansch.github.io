@@ -14,7 +14,7 @@ function resolveCurrentPath() {
     }
 
     const normalizedPath = cleanedPath.replace(/^\/+/, '');
-    return normalizedPath || 'index.html';
+    return /^(echo|boop|pitkit)$/.test(normalizedPath) ? normalizedPath + '.html' : normalizedPath;
 }
 
 function initPageContext() {

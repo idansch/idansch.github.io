@@ -41,3 +41,19 @@ document.addEventListener('visibilitychange', () => {
     if (document.hidden) audio.pause();
 });
 preview.hidden = false;
+
+const lineups = document.querySelectorAll('.band-lineups figure');
+const controls = document.querySelector('.band-controls');
+if (controls && lineups.length > 1) {
+    let current = 0;
+    function changeTrio(step) {
+        lineups[current].hidden = true;
+        current = (current + step + lineups.length) % lineups.length;
+        lineups[current].hidden = false;
+        controls.querySelector('span').textContent = (current + 1) + ' / ' + lineups.length;
+    }
+    const [previous, next] = controls.querySelectorAll('button');
+    previous.addEventListener('click', () => changeTrio(-1));
+    next.addEventListener('click', () => changeTrio(1));
+    controls.hidden = false;
+}
