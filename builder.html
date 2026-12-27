@@ -66,7 +66,7 @@
                     </div>
                 </div>
                 <p>Pit.Kit is a private note-taking product built on an observed behavior: people message themselves to capture information, then struggle to retrieve it. The product separates capture from organization - a familiar chat interface for fast input across text, photos, voice, documents and links, with topic-based structure, reminders, and search layered on top rather than imposed upfront.</p>
-                <div class="builder-shots" aria-label="Pit.Kit screenshots from the App Store">
+                <div class="builder-shots" data-app-id="6748117264" aria-label="Pit.Kit screenshots from the App Store">
                     <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/04/79/ab/0479abd1-4311-e21a-931e-6898b8fe5607/pitkit-01_1.jpg/600x1300bb.jpg" alt="Pit.Kit App Store screenshot 1" loading="lazy">
                     <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/55/42/61/55426146-e0c2-9ba7-3d7d-4f1515eb0c06/pitkit-02_1.jpg/600x1300bb.jpg" alt="Pit.Kit App Store screenshot 2" loading="lazy">
                     <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/7c/8f/ea/7c8fea21-e83d-74e0-f645-4fd6abc615f7/pitkit-03_1.jpg/600x1300bb.jpg" alt="Pit.Kit App Store screenshot 3" loading="lazy">
@@ -100,7 +100,7 @@
                     </div>
                 </div>
                 <p>A rhythm game you play by feel: match records, rebuild a beat, feel the rhythm through your phone. Echo is my experimentation lab as much as a game.</p>
-                <div class="builder-shots" aria-label="Echo screenshots from the App Store">
+                <div class="builder-shots" data-app-id="6477832538" aria-label="Echo screenshots from the App Store">
                     <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ef/f0/8c/eff08c1f-62d5-4897-1342-6730c2943ddf/01.png/600x1300bb.jpg" alt="Echo App Store screenshot 1" loading="lazy">
                     <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/59/68/42/59684208-e747-2e59-2226-5a8f49fa9419/02.png/600x1300bb.jpg" alt="Echo App Store screenshot 2" loading="lazy">
                     <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5d/a9/05/5da905cf-fc55-ece3-15f1-4649cbacc34e/03.png/600x1300bb.jpg" alt="Echo App Store screenshot 3" loading="lazy">
@@ -129,7 +129,7 @@
                     </div>
                 </div>
                 <p>Boop is a lightweight social product built around one creative challenge per day, answered with a photo, doodle, or video. It is live on the App Store and currently in an earlier stage than Pit.Kit and Echo; I have deliberately kept it on the side while focusing on the products with clearer traction signals. Knowing what not to prioritize is part of the work.</p>
-                <div class="builder-shots" aria-label="Boop screenshots from the App Store">
+                <div class="builder-shots" data-app-id="6746448533" aria-label="Boop screenshots from the App Store">
                     <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/37/d0/62/37d06298-3562-630f-7942-8aaf3c1c569f/screenshot1_v2.jpeg/600x1300bb.jpg" alt="Boop App Store screenshot 1" loading="lazy">
                     <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a2/28/9e/a2289ec0-21c7-3bf0-4ff9-9496d7ba0101/screenshot2_v2.jpeg/600x1300bb.jpg" alt="Boop App Store screenshot 2" loading="lazy">
                     <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/59/a3/41/59a341ad-fbdd-2702-f8df-b3c1bec1d6c7/screenshot3_v2.jpeg/600x1300bb.jpg" alt="Boop App Store screenshot 3" loading="lazy">
@@ -222,6 +222,25 @@
                     window.initializeSiteInteractions();
                 }
             });
+    </script>
+    <script>
+        // Refresh screenshot strips from Apple's lookup API so App Store
+        // screenshot updates show up on the next page load. The hardcoded
+        // images stay as the fallback if the lookup fails.
+        document.querySelectorAll('.builder-shots[data-app-id]').forEach(function (strip) {
+            fetch('https://itunes.apple.com/lookup?id=' + strip.dataset.appId + '&country=US')
+                .then(function (response) { return response.json(); })
+                .then(function (data) {
+                    var shots = data.results && data.results[0] && data.results[0].screenshotUrls;
+                    if (!shots || !shots.length) return;
+                    strip.querySelectorAll('img').forEach(function (img, index) {
+                        if (shots[index]) {
+                            img.src = shots[index].replace(/\/\d+x\d+bb\.jpg$/, '/600x1300bb.jpg');
+                        }
+                    });
+                })
+                .catch(function () { /* keep fallback screenshots */ });
+        });
     </script>
 </body>
 
