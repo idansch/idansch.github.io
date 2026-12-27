@@ -158,13 +158,17 @@
 
 .builder-shots {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.7rem;
     margin-top: 1.2rem;
 }
 
 .builder-shots img {
+    display: block;
     width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-width: 0;
     aspect-ratio: 9 / 19.5;
     object-fit: cover;
     border: 1px solid var(--surface-border);
@@ -291,6 +295,14 @@
 }
 
 @media (max-width: 560px) {
+    .builder-shots {
+        gap: 0.5rem;
+    }
+
+    .builder-shots img {
+        border-radius: 12px;
+    }
+
     .builder-grid {
         grid-template-columns: 1fr;
     }
