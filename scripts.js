@@ -14,7 +14,7 @@ function resolveCurrentPath() {
     }
 
     const normalizedPath = cleanedPath.replace(/^\/+/, '');
-    return /^(echo|boop|pitkit)$/.test(normalizedPath) ? normalizedPath + '.html' : normalizedPath;
+    return /^(echo|boop|pitkit|builder)$/.test(normalizedPath) ? normalizedPath + '.html' : normalizedPath;
 }
 
 function initPageContext() {
@@ -51,7 +51,10 @@ function initNavigation() {
     navbar.querySelectorAll('.nav-links a[href]').forEach((link) => {
         const href = link.getAttribute('href');
         if (!href || href === '#') return;
-        if (href === currentPath) link.classList.add('active-link');
+        const cleanPath = currentPath.replace(/\.html$/, '');
+        if (href === currentPath || href === '/' + cleanPath || (href === '/' && cleanPath === 'index')) {
+            link.classList.add('active-link');
+        }
     });
 
     document.addEventListener('click', (event) => {

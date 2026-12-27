@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0a1221">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Idan Schechter — Software Builder &amp; Product Manager</title>
+    <meta name="description" content="Idan Schechter builds mobile and software products end to end: Pit.Kit, Echo and Boop shipped on iOS, on-device AI, experimentation, and internal AI tools.">
+    <link rel="canonical" href="https://isapps.app/builder">
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://isapps.app/builder">
+    <meta property="og:title" content="Idan Schechter — Software Builder &amp; Product Manager">
+    <meta property="og:description" content="Mobile and software products built end to end: shipped iOS apps, on-device AI, experimentation, and internal AI tools.">
+    <meta property="og:image" content="https://isapps.app/images/pitkit-logo.png">
+    <meta property="og:image:alt" content="Pit.Kit app icon">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://isapps.app/builder",
+        "mainEntity": {
+            "@type": "Person",
+            "name": "Idan Schechter",
+            "jobTitle": "Software Builder & Product Manager",
+            "description": "Builds mobile and software products end to end, from problem framing and UX to AI features, monetization, analytics and release.",
+            "url": "https://isapps.app/builder",
+            "worksFor": {"@id": "https://isapps.app/#studio"},
+            "knowsAbout": ["Product management", "Mobile products", "On-device AI", "Experimentation", "iOS development"]
+        }
+    }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="builder.css">
+</head>
+
+<body class="builder-page">
+    <div id="header-placeholder"></div>
+
+    <main class="builder-main">
+        <header class="builder-hero">
+            <p class="builder-eyebrow">Idan Schechter · Tel Aviv</p>
+            <h1>Software Builder &amp; Product Manager</h1>
+            <p class="builder-lede">I build mobile and software products end to end: find the real problem, ship something lean, measure, iterate. Ten years across product management, QA leadership, and senior iOS engineering — most recently as an independent maker shipping my own apps with AI built in.</p>
+            <ul class="builder-chips" aria-label="Highlights">
+                <li>3 shipped apps</li>
+                <li>On-device AI</li>
+                <li>A/B testing infrastructure</li>
+                <li>Team of eight led</li>
+            </ul>
+            <p class="builder-actions">
+                <a class="builder-cta" href="mailto:idan8897@gmail.com">Get in touch</a>
+                <a class="builder-secondary" href="#shipped">See what I built</a>
+            </p>
+        </header>
+
+        <section id="shipped" aria-label="Shipped products">
+            <article class="builder-card">
+                <div class="builder-card-head">
+                    <img src="images/pitkit-logo-256.webp" alt="Pit.Kit app icon" width="72" height="72">
+                    <div>
+                        <p class="builder-tag">Shipped · iOS · Lead case</p>
+                        <h2>Pit.Kit — private notes, structured around capture</h2>
+                    </div>
+                </div>
+                <p>Pit.Kit is a private note-taking product built on an observed behavior: people message themselves to capture information, then struggle to retrieve it. The product separates capture from organization — a familiar chat interface for fast input across text, photos, voice, documents and links, with topic-based structure, reminders, and search layered on top rather than imposed upfront.</p>
+                <dl class="builder-decisions">
+                    <div>
+                        <dt>Decision</dt>
+                        <dd>Notty, the integrated assistant, runs entirely on-device using Apple Foundation Models, with downloadable local models for extended capability. Rather than a generic chat interface, Notty is scoped to contextual actions — structured entry templates, reminder surfacing, and content organization. For a product holding personal data, on-device inference is both a privacy requirement and a product differentiator.</dd>
+                    </div>
+                    <div>
+                        <dt>Decision</dt>
+                        <dd>A fully functional free tier with a Pro subscription and lifetime option via RevenueCat, packaging advanced AI capability and customization as the paid value. Data is stored locally with iCloud synchronization, avoiding dependence on a proprietary backend.</dd>
+                    </div>
+                    <div>
+                        <dt>I own</dt>
+                        <dd>End-to-end product ownership: problem definition, UX, roadmap, monetization, analytics, App Store optimization, and release management.</dd>
+                    </div>
+                </dl>
+                <p class="builder-links">
+                    <a href="/pitkit">About Pit.Kit</a> ·
+                    <a href="https://apps.apple.com/us/app/pit-kit-text-your-thoughts/id6748117264" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+                </p>
+            </article>
+
+            <article class="builder-card">
+                <div class="builder-card-head">
+                    <img src="images/echo-logo-256.webp" alt="Echo app icon" width="72" height="72">
+                    <div>
+                        <p class="builder-tag">Shipped · iOS · Experimentation lab</p>
+                        <h2>Echo: Musical Puzzles</h2>
+                    </div>
+                </div>
+                <p>A rhythm game you play by feel: match records, rebuild a beat, feel the rhythm through your phone. Echo is my experimentation lab as much as a game.</p>
+                <dl class="builder-decisions">
+                    <div>
+                        <dt>Decision</dt>
+                        <dd>Familiar public-domain and Creative Commons tracks instead of licensed hits. Recognition drives the fun; licensing would kill the economics. I built a haptic pipeline that converts tracks into feel-able vibration patterns.</dd>
+                    </div>
+                    <div>
+                        <dt>Decision</dt>
+                        <dd>Paid-acquisition and ASO experiments judged on cost per install and conversion, not vanity metrics — with honest limits on what attribution data can prove at small scale.</dd>
+                    </div>
+                </dl>
+                <ul class="builder-stats" aria-label="Echo experiment results">
+                    <li><strong>2.07%</strong><span>Winning creative link CTR</span></li>
+                    <li><strong>0.50%</strong><span>Killed creative link CTR</span></li>
+                    <li><strong>104 MB</strong><span>Install size, down from 134 MB</span></li>
+                </ul>
+                <p class="builder-links">
+                    <a href="/echo">About Echo</a> ·
+                    <a href="https://apps.apple.com/us/app/echo-musical-puzzles/id6477832538" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+                </p>
+            </article>
+            <article class="builder-card">
+                <div class="builder-card-head">
+                    <img src="images/boop-logo-256.webp" alt="Boop app icon" width="72" height="72">
+                    <div>
+                        <p class="builder-tag">Shipped · iOS · Earlier stage</p>
+                        <h2>Boop — daily social challenges</h2>
+                    </div>
+                </div>
+                <p>Boop is a lightweight social product built around one creative challenge per day, answered with a photo, doodle, or video. It is live on the App Store and currently in an earlier stage than Pit.Kit and Echo; I have deliberately kept it on the side while focusing on the products with clearer traction signals. Knowing what not to prioritize is part of the work.</p>
+                <p class="builder-links">
+                    <a href="/boop">About Boop</a> ·
+                    <a href="https://apps.apple.com/us/app/boop-daily-social-challenge/id6746448533" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+                </p>
+            </article>
+        </section>
+
+        <section class="builder-card" aria-labelledby="internal-title">
+            <p class="builder-tag">Internal &amp; in progress</p>
+            <h2 id="internal-title">AI products that aren't published</h2>
+            <div class="builder-grid">
+                <article class="builder-mini">
+                    <h3>localProducer</h3>
+                    <p>A personal tool that uses local AI models to help produce short-form video for my apps: script drafting, voiceover, captions, and pacing checks. It taught me exactly where AI output needs a human gate before it ships.</p>
+                </article>
+                <article class="builder-mini">
+                    <h3>Aftertune</h3>
+                    <p>A mood-to-song product currently in development — exploring how AI can turn how you feel into something you actually want to hear.</p>
+                </article>
+            </div>
+            <p>Building AI <em>into</em> products and using AI <em>to</em> build are both daily practice for me. I care about the difference — and about where each one fails.</p>
+        </section>
+
+        <section class="builder-card" aria-labelledby="how-title">
+            <p class="builder-tag">How I work</p>
+            <h2 id="how-title">The builder loop</h2>
+            <dl class="builder-decisions">
+                <div>
+                    <dt>Find the real problem</dt>
+                    <dd>Separate what users ask for from the underlying job. Validate cheaply before building; park ideas explicitly instead of building on hope.</dd>
+                </div>
+                <div>
+                    <dt>Ship lean, then measure</dt>
+                    <dd>Smallest thing that tests the riskiest assumption. Keep/kill decisions on evidence, with honest limits on what the data proves.</dd>
+                </div>
+                <div>
+                    <dt>AI with a bar</dt>
+                    <dd>Meaningful actions over novelty. On-device when capable. Trust signals so users know what the AI did and can undo it.</dd>
+                </div>
+                <div>
+                    <dt>Domain switching</dt>
+                    <dd>Military services, banking, fitness, regulated health, consumer apps — same loop, new domain each time.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="builder-card" aria-labelledby="before-title">
+            <p class="builder-tag">Before going independent</p>
+            <h2 id="before-title">Ten years, four domains</h2>
+            <ul class="builder-timeline">
+                <li><span>2022–2025</span>
+                    <p><strong>Healthy.io</strong> — Senior iOS Developer. Clinically approved at-home testing apps; led the introduction of A/B testing infrastructure across R&amp;D, from proof of concept to team-wide guidance.</p>
+                </li>
+                <li><span>2021–2022</span>
+                    <p><strong>Fitness22</strong> — iOS Developer. Consumer fitness apps; modernized legacy code and improved UX and support tooling.</p>
+                </li>
+                <li><span>2018–2020</span>
+                    <p><strong>NGSoft</strong> — iOS Developer and QA Engineer. Discount Bank mobile apps; API and SQL testing before that.</p>
+                </li>
+                <li><span>2016–2018</span>
+                    <p><strong>IDF</strong> — QA Team Lead &amp; Product Manager. Led a team of eight on military digital services, including the Mitgaisim enlistment app.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section class="builder-closing" aria-labelledby="closing-title">
+            <h2 id="closing-title">Currently exploring product manager / product builder roles</h2>
+            <p>Especially in software and mobile products where hands-on AI building and end-to-end ownership are part of the job.</p>
+            <p class="builder-actions">
+                <a class="builder-cta" href="mailto:idan8897@gmail.com">Email me</a>
+                <a class="builder-secondary" href="/">IS Apps home</a>
+            </p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 IS Apps. All Rights Reserved.</p>
+    </footer>
+    <script src="scripts.js"></script>
+    <script>
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-placeholder').innerHTML = data;
+                if (window.initializeSiteInteractions) {
+                    window.initializeSiteInteractions();
+                }
+            });
+    </script>
+</body>
+
+</html>
